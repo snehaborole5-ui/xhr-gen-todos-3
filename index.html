@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generic Todos CRUD - XHR</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+
+        .sticky-form {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 24px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div class="container-fluid mt-5 px-md-5">
+        <div class="row">
+            
+
+            <div class="col-xl-4 col-lg-5 col-md-10 mx-auto mb-5">
+                <div class="card shadow border-0 form-card sticky-form">
+                    <div class="card-body">
+                        <h3 class="text-center font-weight-bold text-success mb-4">TODO FORM</h3>
+                        <form id="todoForm">
+                            <div class="form-group">
+                                <label class="font-weight-bold text-danger" for="title">Title*</label>
+                                <input type="text" id="title" class="form-control form-control-lg" placeholder="Enter todo title" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="font-weight-bold text-danger" for="userId">User Id*</label>
+                                <select id="userId" class="form-control form-control-lg" required>
+                                    <option value="" disabled selected>Select User ID</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="font-weight-bold text-danger" for="completed">Status</label>
+                                <select id="completed" class="form-control form-control-lg">
+                                    <option value="false">Pending</option>
+                                    <option value="true">Completed</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" id="addBtn" class="btn btn-outline-success btn-block btn-lg font-weight-bold mt-4">Add Todo</button>
+                            <button type="button" id="updateBtn" class="btn btn-outline-warning btn-block btn-lg font-weight-bold mt-4 d-none">Update Todo</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-xl-8 col-lg-7 col-md-12">
+                <div class="card shadow border-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>SR.No</th>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>User ID</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="todoTableBody">
+                        
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <div id="loader">
+        <div class="spinner-border text-success" role="status" style="width: 3.5rem; height: 3.5rem;">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+</html>
